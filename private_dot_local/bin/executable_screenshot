@@ -12,8 +12,6 @@ mkdir -p "$audio_directory"
 
 date=$(date '+%d-%m-%Y-%H-%M-%S')
 screen_resolution="$(xdpyinfo | grep dimensions | sed -r 's/^[^0-9]*([0-9]+x[0-9]+).*$/\1/')"
-microphone="$(pacmd list-sources | grep -E '^\s+name: .*alsa_input' | cut -c 8- | sed 's/[<,>]//g')"
-desktop="$(pacmd list-sources | grep -E '^\s+name: .*alsa_output' | cut -c 8- | sed 's/[<,>]//g')"
 
 get_area(){
     slop="$(slop -n -f '%w,%h,%x,%y')"
@@ -27,19 +25,29 @@ get_area(){
     [ $((y%2)) -eq 1 ] && y=$(( y + 1 ))
     wh="${w}x${h}"
 }
+# Screenshots use flameshot (flameshot.ini: useX11LegacyScreenshot=true,
+# required on i3 where no xdg-desktop-portal screenshot backend exists).
+# With --clipboard/--path set, pressing Enter accepts the capture and
+# performs both final actions (save + copy to clipboard).
 screenshot_selected_area(){
     FILE_PATH="$screenshot_directory/$date.png"
-    ffcast -q -g "$(slop)" png "$FILE_PATH"
-    xclip -selection clipboard -t image/png "$FILE_PATH"
-    notify-send -i "$FILE_PATH" "Screenshot" "Area screenshot taken (saved to $FILE_PATH)"
+    flameshot gui --clipboard --path "$FILE_PATH" \
+        && notify-send -i "$FILE_PATH" "Screenshot" "Area screenshot saved and copied"
 }
-# FIXME the previous screenshot is only saved to disk after taking another screenshot
-# screenshot_full_screen(){
-#     FILE_PATH="$screenshot_directory/$date.png"
-#     ffcast -q png "$FILE_PATH"
-#     xclip -selection clipboard -t image/png "$FILE_PATH"
-#     notify-send -i "$FILE_PATH" "Screenshot" "Full screen screenshot taken (saved to $FILE_PATH)"
-# }
+screenshot_full_screen(){
+    FILE_PATH="$screenshot_directory/$date.png"
+    flameshot full --clipboard --path "$FILE_PATH" \
+        && notify-send -i "$FILE_PATH" "Screenshot" "All monitors saved and copied"
+}
+# Single monitor only: the monitor under the cursor, no selection UI.
+# This is the game-safe path - nothing steals focus and nothing waits for input.
+# Requires captureActiveMonitor=true in flameshot.ini; otherwise flameshot
+# shows a monitor picker and blocks.
+screenshot_single_monitor(){
+    FILE_PATH="$screenshot_directory/$date.png"
+    flameshot screen --clipboard --path "$FILE_PATH" \
+        && notify-send -i "$FILE_PATH" "Screenshot" "Monitor screenshot saved and copied"
+}
 video_selected_area(){
     get_area
     VIDEO_PATH="$videos_directory/$date.mp4"
@@ -101,6 +109,7 @@ cat << EOF
 -s | -stop
 -sa | -screenshot_selected_area
 -sf | -screenshot_full_screen
+-sm | -screenshot_single_monitor
 -va | -video_selected_area
 -vf | -video_full_screen
 -am | -audio_microphone
@@ -126,6 +135,9 @@ while [ "$1" != "" ]; do
         ;;
     -sf | -screenshot_full_screen)
         screenshot_full_screen
+        ;;
+    -sm | -screenshot_single_monitor)
+        screenshot_single_monitor
         ;;
     -va | -video_selected_area)
         video_selected_area

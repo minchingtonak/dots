@@ -1,9 +1,15 @@
 #!/bin/sh
 # Modified from https://github.com/Keyitdev/dotfiles/blob/v3/scripts/rofi-screenshot
 
+# Pause before capturing so rofi has finished fading out (picom's default
+# fade-out takes ~170ms). Without it the menu ends up in the screenshot.
+# Raise this if your compositor fade is slower.
+SCREENSHOT_DELAY=0.3
+
 get_options() {
   echo "  Selected area screenshot"
-  echo "  Full screen screenshot (1s delay)"
+  echo "  Single monitor screenshot"
+  echo "  All monitors screenshot"
   echo "  Selected area video"
   echo "  Full screen video (1s delay)"
   echo "  Record audio (microphone)"
@@ -22,10 +28,15 @@ main() {
   # run the selected command
   case $choice in
   '  Selected area screenshot')
+    sleep "$SCREENSHOT_DELAY"
     screenshot -sa
     ;;
-  '  Full screen screenshot (1s delay)')
-    sleep 1
+  '  Single monitor screenshot')
+    sleep "$SCREENSHOT_DELAY"
+    screenshot -sm
+    ;;
+  '  All monitors screenshot')
+    sleep "$SCREENSHOT_DELAY"
     screenshot -sf
     ;;
   '  Selected area video')
