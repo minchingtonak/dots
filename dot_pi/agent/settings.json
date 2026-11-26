@@ -1,18 +1,21 @@
 {
-  "lastChangelogVersion": "0.87.1",
+  "lastChangelogVersion": "1.5.2",
   "theme": "dark",
-  "defaultProvider": "zai",
-  "defaultModel": "glm-5.3",
-  "defaultThinkingLevel": "xhigh",
-  "hideThinkingBlock": false,
+  "defaultProvider": "openrouter",
+  "defaultModel": "deepseek/deepseek-v4.1-flash-1017",
+  "defaultThinkingLevel": "max",
+  "hideThinkingBlock": true,
   "retry": {
     "provider": {
       "timeoutMs": 3000000
     }
   },
-  "skills": [
-    "~/.claude/skills"
-  ],
+  "defaultTools": ["+codemode", "+tool_search"],
+  "codemode": {
+    "mode": "on",
+    "inlineBudget": 3000
+  },
+  "skills": ["~/.claude/skills"],
   "packages": [
     "npm:pi-subagents",
     "npm:@juicesharp/rpiv-todo",
@@ -21,5 +24,13 @@
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:pi-mcp-adapter",
     "npm:pi-web-access"
-  ]
+  ],
+  "extensions": ["-builtin:mcp"],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.87.0",
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.4.10",
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
+    "{\"source\":\"npm:@openlines/openpi-memory\",\"scope\":\"user\"}": "0.3.11"
+  }
 }
