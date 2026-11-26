@@ -62,8 +62,6 @@ bindkey '^K' clear-screen
 # shellcheck disable=SC1091
 source /usr/share/nvm/init-nvm.sh
 
-# start in workspace unless this in an integrated vscode terminal
-[ -z "$VSC" ] && ws
-
-export MEMOS_URI=https://memos.homelab.akmin.dev
-export MEMOS_TOKEN='eyJhbGciOiJIUzI1NiIsImtpZCI6InYxIiwidHlwIjoiSldUIn0.eyJuYW1lIjoiYWttaW4iLCJpc3MiOiJtZW1vcyIsInN1YiI6IjEiLCJhdWQiOlsidXNlci5hY2Nlc3MtdG9rZW4iXSwiZXhwIjoxNzU5NzA4MjIwLCJpYXQiOjE3NTcxMTYyMjB9.uGO0P455axAkUbnney9vcJUHj5hM743qJmrGQxV72AM'
+# start in workspace unless this is an integrated vscode terminal
+# or the shell already inherited a directory
+[ -z "$VSC" ] && [ "$PWD" = "$HOME" ] && ws
