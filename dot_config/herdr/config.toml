@@ -1,0 +1,5 @@
+onboarding = false
+
+[keys]
+previous_tab = ["prefix+p", "ctrl+alt+left"]
+next_tab = ["prefix+n", "ctrl+alt+right"]
