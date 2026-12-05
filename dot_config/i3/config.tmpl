@@ -105,7 +105,9 @@ bindsym $mod+asciitilde exec --no-startup-id dunstctl context
 # bindsym $mod+Insert
 # bindsym $mod+Pause
 
-bindsym $mod+Print exec --no-startup-id gnome-screenshot -i
+# Print = monitor under cursor, $mod+Print = all monitors
+bindsym Print exec --no-startup-id screenshot -sm
+bindsym $mod+Print exec --no-startup-id screenshot -sf
 
 # ===== Letter bindings ===== #
 
@@ -452,7 +454,7 @@ exec --no-startup-id xset s off && xset -dpms
 exec --no-startup-id sleep 20 && redshift
 
 exec --no-startup-id firefox
-exec --no-startup-id syncthingtray-qt6 --wait
+exec --no-startup-id syncthingtray --wait
 
 # {{- if eq .chezmoi.hostname "WITCH" }}
 exec --no-startup-id handy
