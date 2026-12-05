@@ -8,6 +8,7 @@ fcitx5-im
 fcitx5-mozc
 feh
 ffmpeg
+flameshot
 fzf
 git-delta
 highlight
@@ -52,7 +53,7 @@ python-pywalfox
 siji-ng
 spicetify-cli
 spotify
-syncthingtray-qt6
+syncthingtray
 ungoogled-chromium-xdg-bin
 vesktop-bin
 visual-studio-code-bin
